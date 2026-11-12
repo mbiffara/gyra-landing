@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 
-const TO = process.env.CONTACT_TO || "cindyniemetz19@gmail.com";
+const TO = process.env.CONTACT_TO || "info@mundogyra.com";
 const FROM = process.env.CONTACT_FROM || "GYRA <contacto@notificaciones.mundogyra.com>";
 
 type DescuentoPayload = {
