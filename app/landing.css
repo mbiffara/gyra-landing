@@ -839,6 +839,20 @@ button { font-family: inherit; }
   color: var(--gyra-azul); opacity: 0.7;
   display: flex;
 }
+.locator .near {
+  align-self: flex-start;
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-body); font-weight: 700;
+  font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+  padding: 9px 16px; border-radius: 999px; margin-bottom: 14px;
+  background: var(--gyra-lima); color: var(--gyra-azul);
+  border: 1.5px solid var(--gyra-azul); cursor: pointer;
+  transition: transform 140ms, background 140ms;
+}
+.locator .near:hover { transform: translateY(-1px); }
+.locator .near:disabled { opacity: 0.6; cursor: progress; transform: none; }
+.locator .near.on { background: var(--gyra-azul); color: var(--gyra-crema); }
+.locator .near-err { font-size: 12px; font-style: italic; opacity: 0.75; margin: -6px 0 14px; }
 .locator .filters { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 18px; }
 .locator .filters button {
   font-family: var(--font-body); font-weight: 700;
@@ -939,24 +953,6 @@ button { font-family: inherit; }
   font-size: 14px; letter-spacing: -0.01em;
   margin-bottom: 4px;
   color: var(--gyra-lima);
-}
-
-.locator .map .soon {
-  position: absolute; top: 18px; right: 18px; z-index: 1000;
-  background: var(--gyra-lima); color: var(--gyra-azul);
-  border: 2px solid var(--gyra-azul); border-radius: 16px;
-  padding: 10px 16px; transform: rotate(3deg);
-  pointer-events: none; text-align: center;
-  box-shadow: 0 8px 24px rgba(10,31,77,0.25);
-}
-.locator .map .soon b {
-  display: block;
-  font-family: var(--font-display); font-weight: 900; font-style: italic;
-  font-size: 22px; letter-spacing: -0.02em; text-transform: uppercase; line-height: 1;
-}
-.locator .map .soon span {
-  display: block; margin-top: 4px;
-  font-family: var(--font-body); font-size: 11px; font-weight: 600;
 }
 
 .puntos .ask {

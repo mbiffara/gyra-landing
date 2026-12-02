@@ -41,18 +41,17 @@ export default function Footer({ onOpenPopup }: Props) {
               </span>
               WhatsApp
             </a>
-            <a href="mailto:hola@mundogyra.com">
+            <a href="mailto:info@mundogyra.com">
               <span className="ic">
                 <IcMail />
               </span>
-              hola@mundogyra.com
+              info@mundogyra.com
             </a>
           </div>
           <div className="col">
             <h5>Producto</h5>
             <a href="#productos">Original</a>
             <a href="#productos">Frutos rojos</a>
-            <a href="#productos">Próximamente</a>
           </div>
           <div className="col">
             <h5>Marca</h5>

@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
-import { IcArrow, IcSearch } from "./icons";
-import StoreMap, { type MapPoint } from "./StoreMap";
+import { useEffect, useState } from "react";
+import { IcArrow, IcLocate, IcSearch } from "./icons";
+import StoreMap, { type LatLng, type MapPoint } from "./StoreMap";
 
 type Punto = {
   id: number;
@@ -19,7 +19,7 @@ type Punto = {
 const PDV: Punto[] = [
   { id: 1, nombre: "Selva Mercado", barrio: "Chacarita", calle: "Av. Álvarez Thomas 4", lat: -34.5832, lng: -58.4446, type: "mercado" },
   { id: 2, nombre: "Zoja Market", barrio: "Palermo", calle: "Av. Santa Fe 4872", lat: -34.5777, lng: -58.4284, type: "mercado" },
-  { id: 3, nombre: "Soho", barrio: "Palermo Soho", calle: "Borges 1842", lat: -34.5871, lng: -58.4279, type: "almacén" },
+  { id: 3, nombre: "Soho Market", barrio: "Palermo Soho", calle: "Borges 1842", lat: -34.5871, lng: -58.4279, type: "almacén" },
   { id: 4, nombre: "Selva Mercado", barrio: "Palermo", calle: "Aráoz 2515", lat: -34.5857, lng: -58.4147, type: "mercado" },
   { id: 5, nombre: "Tienda NOA", barrio: "Palermo", calle: "Castex 3390", lat: -34.578, lng: -58.4059, type: "almacén" },
   { id: 6, nombre: "Jaial", barrio: "Palermo", calle: "Av. Scalabrini Ortiz 3306", lat: -34.5895, lng: -58.4228, type: "dietética" },
@@ -41,7 +41,7 @@ const PDV: Punto[] = [
   { id: 22, nombre: "Vitalcer", barrio: "Saavedra", calle: "Av. Balbín 3945", lat: -34.5547, lng: -58.4858, type: "dietética" },
   { id: 23, nombre: "Vitalcer", barrio: "Saavedra", calle: "Av. Balbín 4151", lat: -34.5549, lng: -58.4903, type: "dietética" },
   { id: 24, nombre: "Eneldo", barrio: "Villa Devoto", calle: "Av. Beiró 5259", lat: -34.6135, lng: -58.5245, type: "mercado" },
-  { id: 25, nombre: "Dietética Rojas", barrio: "Villa Luro", calle: "Lope de Vega 3473", lat: -34.6339, lng: -58.5002, type: "dietética" },
+  { id: 25, nombre: "Dietética Rojas", barrio: "Villa Devoto", calle: "Lope de Vega 3473", lat: -34.6339, lng: -58.5002, type: "dietética" },
   { id: 26, nombre: "Carmín", barrio: "Floresta", calle: "Caracas 1721", lat: -34.6112, lng: -58.471, type: "almacén" },
   { id: 27, nombre: "Le Pot Market", barrio: "Caballito", calle: "Av. Acoyte 216", lat: -34.6157, lng: -58.4378, type: "mercado" },
   { id: 28, nombre: "Eneldo Caballito", barrio: "Caballito", calle: "Av. Rivadavia 5595", lat: -34.6216, lng: -58.4442, type: "mercado" },
@@ -60,7 +60,31 @@ const PDV: Punto[] = [
   { id: 41, nombre: "Le Panem", barrio: "Rosario", calle: "Salta 1222", lat: -32.9391, lng: -60.6381, type: "almacén" },
   { id: 42, nombre: "Semilla Mercado", barrio: "Rosario", calle: "Güemes 2511", lat: -32.9325, lng: -60.655, type: "mercado" },
   { id: 43, nombre: "Senda Market", barrio: "Yerba Buena, Tucumán", calle: "Perú 1261", lat: -26.8085, lng: -65.2868, type: "mercado" },
+  { id: 44, nombre: "Almazen", barrio: "Colegiales", calle: "Zabala 1693", lat: -34.5635, lng: -58.4425, type: "almacén" },
+  { id: 45, nombre: "Almazen", barrio: "Belgrano", calle: "La Pampa 2085", lat: -34.563, lng: -58.4512, type: "almacén" },
+  { id: 46, nombre: "Tina & Co", barrio: "Belgrano", calle: "Mendoza 1678", lat: -34.5571, lng: -58.4504, type: "almacén" },
+  { id: 47, nombre: "Tienda Nova", barrio: "Barrio Norte", calle: "Arenales 2891", lat: -34.591, lng: -58.4059, type: "mercado" },
+  { id: 48, nombre: "Tienda Nova", barrio: "Caballito", calle: "Av. Alberdi 298 (entrada por Viel 510)", lat: -34.6229, lng: -58.432, type: "mercado" },
+  { id: 49, nombre: "Tienda Nova", barrio: "Villa Crespo", calle: "Av. Corrientes 5433", lat: -34.5977, lng: -58.4409, type: "mercado" },
+  { id: 50, nombre: "Tienda Nova", barrio: "Recoleta", calle: "Av. Pueyrredón 1121", lat: -34.5974, lng: -58.4032, type: "mercado" },
+  { id: 51, nombre: "Tienda Nova", barrio: "Colegiales", calle: "Av. Federico Lacroze 2559", lat: -34.572, lng: -58.4462, type: "mercado" },
+  { id: 52, nombre: "Marquet", barrio: "Recoleta", calle: "Av. Santa Fe 2882", lat: -34.592, lng: -58.407, type: "mercado" },
+  { id: 53, nombre: "Badian Natural Market", barrio: "Palermo", calle: "Bonpland 2013", lat: -34.5808, lng: -58.4342, type: "mercado" },
+  { id: 54, nombre: "Kol Tov Mercado Natural", barrio: "Villa Urquiza", calle: "Franklin D. Roosevelt 5163", lat: -34.574, lng: -58.4875, type: "mercado" },
+  { id: 55, nombre: "Kol Tov Mercado Natural", barrio: "Tigre", calle: "Club Náutico Hacoaj", lat: -34.4294, lng: -58.5865, type: "mercado" },
 ];
+
+// Distancia en km entre dos puntos (haversine).
+const kmBetween = (a: LatLng, b: LatLng) => {
+  const r = Math.PI / 180;
+  const dLat = (b.lat - a.lat) * r;
+  const dLng = (b.lng - a.lng) * r;
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLng / 2) ** 2;
+  return 12742 * Math.asin(Math.sqrt(h));
+};
+
+const fmtKm = (km: number) =>
+  km < 1 ? `${Math.round(km * 1000)} m` : `${km.toLocaleString("es-AR", { maximumFractionDigits: km < 10 ? 1 : 0 })} km`;
 
 const mapsUrl = (p: Punto) =>
   p.url ??
@@ -78,12 +102,38 @@ export default function PuntosDeVenta() {
   const [filter, setFilter] = useState<string>("todos");
   const [active, setActive] = useState<number | null>(null);
   const [focus, setFocus] = useState<number | null>(null);
+  const [user, setUser] = useState<LatLng | null>(null);
+  const [geo, setGeo] = useState<"idle" | "locating" | "error">("idle");
+
+  const locate = () => {
+    if (!navigator.geolocation) return setGeo("error");
+    setGeo("locating");
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        setUser({ lat: pos.coords.latitude, lng: pos.coords.longitude });
+        setGeo("idle");
+      },
+      () => setGeo("error"),
+      { enableHighAccuracy: false, timeout: 10000, maximumAge: 5 * 60 * 1000 },
+    );
+  };
+
+  // Si el visitante ya dio permiso antes, lo ubicamos sin preguntar.
+  useEffect(() => {
+    navigator.permissions
+      ?.query({ name: "geolocation" })
+      .then((st) => st.state === "granted" && locate())
+      .catch(() => {});
+  }, []);
+
+  const dist = (p: Punto) => (user && p.lat !== undefined && p.lng !== undefined ? kmBetween(user, { lat: p.lat, lng: p.lng }) : undefined);
 
   const filtered = PDV.filter((p) => {
     const okQ = !q || `${p.nombre} ${p.barrio} ${p.calle}`.toLowerCase().includes(q.toLowerCase());
     const okF = filter === "todos" || p.type === filter;
     return okQ && okF;
   });
+  if (user) filtered.sort((a, b) => (dist(a) ?? Infinity) - (dist(b) ?? Infinity));
   const pinned = filtered.filter((p): p is Punto & MapPoint => p.lat !== undefined && p.lng !== undefined);
   const activePin = pinned.find((p) => p.id === active) || pinned[0];
 
@@ -91,7 +141,7 @@ export default function PuntosDeVenta() {
     <section className="puntos" id="puntos" data-screen-label="07 Puntos de Venta">
       <div className="container">
         <div className="head">
-          <span className="eb">Puntos de venta · Próximamente</span>
+          <span className="eb">Puntos de venta</span>
           <h2>
             No estamos en todos lados. <em>Estamos donde tiene sentido.</em>
           </h2>
@@ -117,6 +167,18 @@ export default function PuntosDeVenta() {
                 <IcSearch />
               </span>
             </div>
+            <button
+              type="button"
+              className={`near ${user ? "on" : ""}`}
+              onClick={locate}
+              disabled={geo === "locating"}
+            >
+              <IcLocate width={14} height={14} />
+              {geo === "locating" ? "Buscando…" : user ? "Ordenado por cercanía" : "Cerca mío"}
+            </button>
+            {geo === "error" && (
+              <div className="near-err">No pudimos acceder a tu ubicación. Buscá por barrio o calle.</div>
+            )}
             <div className="filters">
               {FILTERS.map(([k, l]) => (
                 <button key={k} className={filter === k ? "on" : ""} onClick={() => setFilter(k)} type="button">
@@ -145,6 +207,7 @@ export default function PuntosDeVenta() {
                     <div className="nm">{p.nombre}</div>
                     <div className="ad">
                       {p.calle} · {p.barrio}
+                      {dist(p) !== undefined && <> · {fmtKm(dist(p)!)}</>}
                     </div>
                   </div>
                   <a className="dist" href={mapsUrl(p)} target="_blank" rel="noreferrer">
@@ -156,12 +219,7 @@ export default function PuntosDeVenta() {
           </div>
 
           <div className="map">
-            <StoreMap points={pinned} activeId={activePin?.id} focusId={focus} onSelect={setActive} />
-
-            <div className="soon">
-              <b>Próximamente</b>
-              <span>Te esperamos acá desde el lanzamiento</span>
-            </div>
+            <StoreMap points={pinned} activeId={activePin?.id} focusId={focus} user={user} onSelect={setActive} />
 
             {activePin && (
               <div className="tooltip">

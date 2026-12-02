@@ -86,3 +86,11 @@ export const IcGlobe = (p: Props) => (
     />
   </svg>
 );
+
+export const IcLocate = (p: Props) => (
+  <svg viewBox="0 0 16 16" fill="none" {...p}>
+    <circle cx="8" cy="8" r="3.4" stroke="currentColor" strokeWidth="1.8" />
+    <circle cx="8" cy="8" r="1" fill="currentColor" />
+    <path d="M8 1.5v2.2M8 12.3v2.2M1.5 8h2.2M12.3 8h2.2" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+  </svg>
+);
