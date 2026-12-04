@@ -73,6 +73,7 @@ const PDV: Punto[] = [
   { id: 54, nombre: "Kol Tov Mercado Natural", barrio: "Villa Urquiza", calle: "Franklin D. Roosevelt 5163", lat: -34.574, lng: -58.4875, type: "mercado" },
   { id: 55, nombre: "Kol Tov Mercado Natural", barrio: "Tigre", calle: "Club Náutico Hacoaj", lat: -34.4294, lng: -58.5865, type: "mercado" },
   { id: 56, nombre: "Tienda Nova", barrio: "Belgrano", calle: "Av. Juramento 2492", lat: -34.5625, lng: -58.46, type: "mercado" },
+  { id: 57, nombre: "Vitaminate Mercado Natural", barrio: "Saavedra", calle: "Av. Balbín 3506", lat: -34.5545, lng: -58.4762, type: "mercado" },
 ];
 
 // Distancia en km entre dos puntos (haversine).
