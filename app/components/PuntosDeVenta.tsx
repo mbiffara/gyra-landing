@@ -21,9 +21,9 @@ const PDV: Punto[] = [
   { id: 2, nombre: "Zoja Market", barrio: "Palermo", calle: "Av. Santa Fe 4872", lat: -34.5777, lng: -58.4284, type: "mercado" },
   { id: 3, nombre: "Soho Market", barrio: "Palermo Soho", calle: "Borges 1842", lat: -34.5871, lng: -58.4279, type: "almacén" },
   { id: 4, nombre: "Selva Mercado", barrio: "Palermo", calle: "Aráoz 2515", lat: -34.5857, lng: -58.4147, type: "mercado" },
-  { id: 5, nombre: "Tienda Nova", barrio: "Palermo", calle: "Castex 3390", lat: -34.578, lng: -58.4059, type: "almacén" },
+  { id: 5, nombre: "Casa NOA", barrio: "Palermo", calle: "Castex 3390", lat: -34.578, lng: -58.4059, type: "almacén" },
   { id: 6, nombre: "Jaial", barrio: "Palermo", calle: "Av. Scalabrini Ortiz 3306", lat: -34.5895, lng: -58.4228, type: "dietética" },
-  { id: 7, nombre: "Tienda Nova", barrio: "Palermo", calle: "Árabe Siria 2990", lat: -34.581, lng: -58.4138, type: "almacén" },
+  { id: 7, nombre: "Casa NOA", barrio: "Palermo", calle: "Árabe Siria 2990", lat: -34.581, lng: -58.4138, type: "almacén" },
   { id: 8, nombre: "E Kosher", barrio: "Palermo", calle: "Cabello 3719", lat: -34.5802, lng: -58.4121, type: "almacén" },
   { id: 9, nombre: "Le Pot Market", barrio: "Almagro", calle: "Av. Medrano 458", lat: -34.6054, lng: -58.4213, type: "mercado" },
   { id: 10, nombre: "Coquitos", barrio: "San Nicolás", calle: "Cerrito 204", lat: -34.6061, lng: -58.3822, type: "dietética" },
@@ -72,6 +72,7 @@ const PDV: Punto[] = [
   { id: 53, nombre: "Badian Natural Market", barrio: "Palermo", calle: "Bonpland 2013", lat: -34.5808, lng: -58.4342, type: "mercado" },
   { id: 54, nombre: "Kol Tov Mercado Natural", barrio: "Villa Urquiza", calle: "Franklin D. Roosevelt 5163", lat: -34.574, lng: -58.4875, type: "mercado" },
   { id: 55, nombre: "Kol Tov Mercado Natural", barrio: "Tigre", calle: "Club Náutico Hacoaj", lat: -34.4294, lng: -58.5865, type: "mercado" },
+  { id: 56, nombre: "Tienda Nova", barrio: "Belgrano", calle: "Av. Juramento 2492", lat: -34.5625, lng: -58.46, type: "mercado" },
 ];
 
 // Distancia en km entre dos puntos (haversine).
